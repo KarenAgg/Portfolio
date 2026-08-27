@@ -148,40 +148,108 @@ section {
 
 .home-container {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: start;
   padding: 0;
 }
 
-.social-links-line {
-  border-bottom: 1px solid #121212;
-}
-
 .container-content {
-  width: 40%;
+  flex: 1 1 40%;
+  min-width: 320px;
+  margin-bottom: 2rem;
 }
 
 .container-video {
-  width: 800px;
-  display: flex; /* aqui estava o erro */
+  flex: 1 1 50%;
+  min-width: 320px;
+  display: flex;
   justify-content: flex-end;
   border-radius: 10px;
   margin: 2rem 0;
 }
 
-.container-hero-video {
-  width: 700px; /* tamanho fixo */
-  height: 500px;
-  aspect-ratio: 1/1;
-  overflow: hidden;
-  border-radius: 10%;
+.hero__visual {
+  position: relative;
+  width: 560px;
+  max-width: 100%;
+  height: 560px;
+  margin: 0;
+  margin-left: auto;
 }
 
-.hero-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.hero__shape {
+  position: absolute;
+  border-radius: 24px;
+  will-change: transform;
+}
+
+.hero__shape--a {
+  top: 10%;
+  left: 15%;
+  width: 260px;
+  height: 260px;
+  border: 2px solid #756cdd;
+  background: transparent;
+  transform: rotate(12deg);
+  animation: floatA 7s ease-in-out infinite;
+}
+
+.hero__shape--b {
+  top: 35%;
+  left: 40%;
+  width: 200px; /* era 140px */
+  height: 200px;
+  background: #afa9ec;
+  opacity: 0.85;
+  transform: rotate(-10deg);
+  animation: floatB 8s ease-in-out infinite;
+}
+
+.hero__shape--c {
+  top: 55%;
+  left: 10%;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--quantum-purple);
+  animation: floatC 6s ease-in-out infinite;
+}
+
+@keyframes floatA {
+  0%,
+  100% {
+    transform: rotate(12deg) translateY(0);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-16px);
+  }
+}
+
+@keyframes floatB {
+  0%,
+  100% {
+    transform: rotate(-10deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-4deg) translateY(14px);
+  }
+}
+
+@keyframes floatC {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-10px) translateX(8px);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero__visual {
+    height: 240px;
+  }
 }
 
 .home-first-line {
@@ -890,9 +958,10 @@ section {
 }
 
 .social-links {
+  flex: 1 1 100%; /* força a quebrar linha e ocupar tudo */
   display: flex;
-  gap: 12px;
-  margin-top: 1.25rem;
+  gap: 1rem;
+  margin-top: 2rem;
 }
 
 .social-links a {
