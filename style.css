@@ -1047,3 +1047,337 @@ section {
     text-align: center;
   }
 }
+
+/* =====================================================
+   VERSÃO MOBILE
+   Só vale em telas de até 768px. O desktop não muda.
+   ===================================================== */
+
+@media (max-width: 768px) {
+  /* ----- GERAL ----- */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* evita rolagem lateral causada por animações e larguras fixas */
+  .main,
+  .footer-wrap {
+    overflow-x: clip;
+  }
+
+  section {
+    padding: 0 1.25rem;
+    scroll-margin-top: 120px;
+  }
+
+  /* ----- HEADER ----- */
+  .header section {
+    padding: 0.75rem 0.75rem 0;
+  }
+
+  .nav-container {
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.7rem 1rem;
+    border-radius: 16px;
+    background-color: rgba(5, 5, 5, 0.75);
+  }
+
+  .list-navbar {
+    gap: 0.5rem;
+  }
+
+  .navbar a {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.08rem;
+    padding: 0.5rem 0.4rem;
+  }
+
+  /* o menu já tem o link Projects */
+  .btn-container {
+    display: none;
+  }
+
+  /* ----- HOME ----- */
+  .main section:first-child {
+    margin-top: 8.5rem;
+  }
+
+  .section-home {
+    padding-bottom: 3rem;
+  }
+
+  .home-container {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  .container-content,
+  .container-video {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home-first-line {
+    font-size: 0.65rem;
+    letter-spacing: 0.1rem;
+  }
+
+  .container-content h1 {
+    font-size: clamp(2.5rem, 13vw, 4rem);
+    line-height: 1.05;
+  }
+
+  .container-content h3 {
+    font-size: 0.8rem;
+    letter-spacing: 0.3rem;
+  }
+
+  .coluna li {
+    font-size: 0.65rem;
+  }
+
+  .btn-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .btn {
+    font-size: 0.85rem;
+    padding: 0.9rem 2rem;
+  }
+
+  .btn-content p {
+    padding: 0.75rem 0;
+  }
+
+  /* remove as quebras de linha pensadas para o desktop */
+  .home-main-text br {
+    display: none;
+  }
+
+  /* formas animadas: menores e proporcionais à tela */
+  .container-video {
+    justify-content: center;
+    margin: 1rem 0;
+  }
+
+  .hero__visual {
+    width: min(100%, 320px);
+    height: 260px;
+    margin: 0 auto;
+  }
+
+  .hero__shape--a {
+    width: 150px;
+    height: 150px;
+  }
+
+  .hero__shape--b {
+    width: 115px;
+    height: 115px;
+  }
+
+  .hero__shape--c {
+    width: 75px;
+    height: 75px;
+  }
+
+  .social-links {
+    flex: none;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .social-links a {
+    padding: 10px 14px;
+  }
+
+  /* ----- ABOUT ----- */
+  .about-container {
+    gap: 2.5rem;
+    margin: 4rem 0;
+    padding-bottom: 4rem;
+  }
+
+  .about-content,
+  .about-blocks {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .content-first-block {
+    padding-bottom: 1.5rem;
+  }
+
+  .content-first-block h2 {
+    font-size: 2.2rem;
+    line-height: 1.1;
+  }
+
+  .content-first-block span {
+    margin-top: 0;
+  }
+
+  .content-second-block {
+    width: 100%;
+    text-align: left;
+  }
+
+  .about-blocks-content {
+    padding: 28px 24px;
+    border-radius: 22px;
+  }
+
+  .about-blocks-content i {
+    width: 48px;
+  }
+
+  .about-blocks-content p {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  /* ----- TECH JOURNEY ----- */
+  .journey-container {
+    padding: 48px 20px;
+    gap: 2rem;
+    border-radius: 22px;
+    margin-bottom: 5rem;
+  }
+
+  .journey-title h2 {
+    font-size: 1.9rem;
+    text-align: center;
+  }
+
+  .journey-title p {
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .journey-title span {
+    display: inline;
+  }
+
+  .journey-content {
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .journey-content-block {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.5rem 1rem;
+  }
+
+  .journey-block-main-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* o botão vai para baixo, alinhado com o texto */
+  .journey-block-link {
+    width: 100%;
+    padding-left: 2.5rem;
+  }
+
+  .journey-block-link a {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+  }
+
+  /* ----- PROJECTS ----- */
+  .projects-header h2 {
+    font-size: 2rem;
+    gap: 10px;
+    margin-bottom: 3rem;
+  }
+
+  .linha-centralizada-projects {
+    flex: 1;
+  }
+
+  .projects-container {
+    gap: 4rem;
+    margin-bottom: 5rem;
+  }
+
+  .projects-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+
+  /* a imagem fica sempre em cima do texto */
+  .projects-content-img {
+    order: -1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+  }
+
+  .projects-content-img a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .projects-content-img img {
+    object-position: left top;
+  }
+
+  .projects-content-text {
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .projects-content-text h3 {
+    font-size: 1.4rem;
+    line-height: 1.25;
+  }
+
+  /* no celular não existe hover, então a seta fica visível */
+  .project-overlay {
+    opacity: 1;
+    transform: none;
+    bottom: 12px;
+    right: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(5, 5, 5, 0.7);
+    pointer-events: none;
+  }
+
+  /* ----- FOOTER ----- */
+  .footer-wrap {
+    padding: 3rem 1.25rem 2rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-brand .social-links {
+    justify-content: flex-start;
+  }
+
+  .footer-col ul li a {
+    padding: 4px 0;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
