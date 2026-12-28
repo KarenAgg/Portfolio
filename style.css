@@ -1050,7 +1050,6 @@ section {
 
 /* =====================================================
    VERSÃO MOBILE
-   Só vale em telas de até 768px. O desktop não muda.
    ===================================================== */
 
 @media (max-width: 768px) {
